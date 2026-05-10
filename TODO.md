@@ -1,0 +1,28 @@
+# TODO
+
+## 1. Sandbox container (no proxy)
+
+- [ ] **1a. Base GUI** — Ubuntu 24.04 + Xvfb + Openbox + x11vnc + xterm + entrypoint; validate VNC client connects and sees desktop
+- [ ] **1b. noVNC** — add websockify + noVNC; validate browser at `:6080` shows desktop
+- [ ] **1c. Chromium** — install Chromium; validate browser opens in VNC session
+- [ ] **1d. Node + Claude Code** — install Node + `@anthropic-ai/claude-code` + xterm autolaunch; validate `claude` runs in terminal over VNC
+
+## 2. Proxy sidecar
+
+- [ ] mitmproxy container in transparent mode + DNS interception
+- [ ] docker-compose networking: sandbox default gateway = proxy, proxy has internet
+- [ ] mitmweb UI exposed to host
+- [ ] Default deny-all + allowlist (api.anthropic.com)
+- [ ] Validate: mitmweb shows traffic, deny/allow works
+
+## 3. HTTPS inspection (CA injection)
+
+- [ ] Inject mitmproxy CA into Ubuntu trust store
+- [ ] Set `NODE_EXTRA_CA_CERTS` in sandbox
+- [ ] Validate: Claude Code reaches api.anthropic.com through proxy without TLS errors
+
+## 4. Launcher script
+
+- [ ] `launcher.sh` — creates git worktree, sets up bind mounts, runs `docker compose up`
+- [ ] Wire full bind mount set (`~/.claude`, `~/.ssh`, `~/.gitconfig`, `/workspace`, `/output`)
+- [ ] Validate: end-to-end flow with a real repo
