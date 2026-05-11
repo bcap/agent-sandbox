@@ -3,7 +3,7 @@
   <menu id="root-menu" label="Menu">
     <item label="Terminal">
       <action name="Execute">
-        <command>sh -c 'LIBGL_ALWAYS_SOFTWARE=1 kitty --config /etc/kitty/kitty.conf -d /workspace --start-as=maximized'</command>
+        <command>sh -c 'LIBGL_ALWAYS_SOFTWARE=1 kitty'</command>
       </action>
     </item>
     <item label="Google Chrome">

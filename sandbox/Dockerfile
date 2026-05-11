@@ -67,8 +67,10 @@ RUN chown agent:agent /workspace /output
 # Claude Code default config (seeded into ~ at first boot if not already present)
 COPY claude-defaults/ /etc/claude-defaults/
 
-# Configure default terminal
-COPY kitty.conf /etc/kitty/kitty.conf
+# Configure default terminal (user-level so `kitty` from shell picks it up)
+RUN mkdir -p /home/agent/.config/kitty
+COPY kitty.conf /home/agent/.config/kitty/kitty.conf
+RUN chown -R agent:agent /home/agent/.config
 
 # Openbox desktop right-click menu
 COPY menu.xml /etc/xdg/openbox/menu.xml
