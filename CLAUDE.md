@@ -102,8 +102,14 @@ Single agent per container. docker-compose for now; evolve to an API (launcher s
 ## Running
 
 ```bash
+# Build image
+make build
+
 # Start with proxy (default)
-./launcher.sh /path/to/repo [branch-name]
+make up
+
+# Stop
+make down
 
 # Start without proxy (testing)
 docker compose -f docker-compose.yml -f docker-compose.test.yml up
