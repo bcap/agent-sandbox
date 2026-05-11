@@ -11,7 +11,16 @@
 - [x] **1g. Claude Code pre-configuration** — inject auth and any required settings before container starts; credentials via env vars (not baked into image)
 - [ ] **1h. Chrome pre-configuration** — Claude Code extension pre-installed; first-run dialogs suppressed (default browser prompt, welcome page)
 
-## 2. Proxy sidecar
+## 2. Prompt-driven invocation
+
+Run a single Claude Code prompt against `/workspace` and exit, instead of (or alongside) the interactive GUI session.
+
+- [ ] **2a. Headless mode** — entrypoint accepts `prompt "<text>"` or `prompt @/path/file` subcommand; skips GUI stack; runs `claude -p` in `/workspace`; stdout/exit code propagate to `docker run`
+    - Host wrapper `run-prompt.sh`: resolves `@file` on host side, invokes `docker compose run --rm --no-deps sandbox prompt "<content>"`, preserves bind mounts and credentials via `run-with-env.sh`
+    - Decide: which `claude -p` flags to expose (`--output-format`, `--allowedTools`, `--max-turns`) vs hardcode
+- [ ] **2b. Headful mode** — same prompt input, but VNC-attachable: prompt runs inside a tmux session that kitty attaches to, so the user can `open http://localhost:6080` mid-run to watch/intervene; container exits when claude exits regardless of VNC attachment
+
+## 3. Proxy sidecar
 
 - [ ] mitmproxy container in transparent mode + DNS interception
 - [ ] docker-compose networking: sandbox default gateway = proxy, proxy has internet
@@ -19,13 +28,13 @@
 - [ ] Default deny-all + allowlist (api.anthropic.com)
 - [ ] Validate: mitmweb shows traffic, deny/allow works
 
-## 3. HTTPS inspection (CA injection)
+## 4. HTTPS inspection (CA injection)
 
 - [ ] Inject mitmproxy CA into Ubuntu trust store
 - [ ] Set `NODE_EXTRA_CA_CERTS` in sandbox
 - [ ] Validate: Claude Code reaches api.anthropic.com through proxy without TLS errors
 
-## 4. Launcher script
+## 5. Launcher script
 
 - [ ] `launcher.sh` — creates git worktree, sets up bind mounts, runs `docker compose up`
 - [ ] Wire full bind mount set (`~/.claude`, `~/.ssh`, `~/.gitconfig`, `/workspace`, `/output`)
