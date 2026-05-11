@@ -39,8 +39,8 @@ RUN echo "deb [signed-by=/usr/share/keyrings/google-chrome.gpg arch=amd64] http:
 RUN apt-get update
 RUN apt-get install -y --no-install-recommends google-chrome-stable
 
-# Install node
-RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
+# Install Node.js (current release) from NodeSource
+RUN curl -fsSL https://deb.nodesource.com/setup_current.x | bash -
 RUN apt-get install -y --no-install-recommends nodejs
 
 # Install claude code
