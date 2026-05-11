@@ -46,7 +46,7 @@ Two containers managed via docker-compose:
 - Container is ephemeral; persistent state lives in bind mounts only
 
 ### Entrypoint boot sequence
-Xvfb → Openbox → x11vnc → noVNC (websockify) → xterm
+Xvfb → Openbox → x11vnc → noVNC (websockify) → kitty
 
 ### Key env vars (sandbox)
 | Var | Default | Purpose |
@@ -85,7 +85,7 @@ Single agent per container. docker-compose for now; evolve to an API (launcher s
 ├── docker-compose.rocm.yml     # override for AMD ROCm (device passthrough)
 ├── sandbox/
 │   ├── Dockerfile
-│   ├── entrypoint.sh           # Xvfb → Openbox → VNC → noVNC → xterm
+│   ├── entrypoint.sh           # Xvfb → Openbox → VNC → noVNC → kitty
 │   └── ca-install.sh           # inject mitmproxy CA into trust store
 ├── proxy/
 │   ├── Dockerfile
@@ -126,3 +126,4 @@ open http://localhost:6080   # noVNC in browser
 - Compose test profile should only swap network config — sandbox container definition stays identical.
 - **x11vnc (Ubuntu 24.04)**: port flag is `-rfbport`, not `-port`. Using `-port` prints a help message and exits silently (process goes defunct).
 - **Xvfb readiness check**: uses `xdpyinfo` from the `x11-utils` package — not pulled in transitively, must be installed explicitly.
+- **kitty + Xvfb**: kitty requires OpenGL; `libgl1-mesa-dri` provides llvmpipe software fallback. Launched with `LIBGL_ALWAYS_SOFTWARE=1` so it works without GPU. Config at `/etc/kitty/kitty.conf`.

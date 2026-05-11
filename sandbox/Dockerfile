@@ -8,7 +8,8 @@ RUN apt-get install -y --no-install-recommends \
     xvfb \
     openbox \
     x11vnc \
-    xterm \
+    kitty \
+    libgl1-mesa-dri \
     x11-utils \
     x11-xserver-utils \
     novnc \
@@ -42,7 +43,7 @@ RUN npm install -g @anthropic-ai/claude-code
 RUN rm -rf /var/lib/apt/lists/*
 
 # Prepare and set endpoint to be executed
-COPY xterm.Xresources /etc/xterm.Xresources
+COPY kitty.conf /etc/kitty/kitty.conf
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
