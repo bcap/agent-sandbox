@@ -53,6 +53,9 @@ RUN echo 'agent ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/agent
 RUN mkdir -p /workspace /output
 RUN chown agent:agent /workspace /output
 
+# Claude Code default config (seeded into ~ at first boot if not already present)
+COPY claude-defaults/ /etc/claude-defaults/
+
 # Configure default terminal
 COPY kitty.conf /etc/kitty/kitty.conf
 

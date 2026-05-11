@@ -14,6 +14,19 @@ if [ -e /dev/kfd ]; then
     fi
 fi
 
+# Bootstrap Claude Code config from defaults if not already present
+mkdir -p "$HOME/.claude"
+[ ! -f "$HOME/.claude/CLAUDE.md" ]     && cp /etc/claude-defaults/CLAUDE.md     "$HOME/.claude/CLAUDE.md"
+[ ! -f "$HOME/.claude/settings.json" ] && cp /etc/claude-defaults/settings.json  "$HOME/.claude/settings.json"
+[ ! -f "$HOME/.claude.json" ]          && cp /etc/claude-defaults/dot-claude.json "$HOME/.claude.json"
+
+# Auth: OAuth credentials take precedence over API key
+# ANTHROPIC_API_KEY is read natively by Claude Code from env — no extra handling needed
+if [ -n "$CLAUDE_CREDENTIALS" ]; then
+    echo "$CLAUDE_CREDENTIALS" > "$HOME/.claude/.credentials.json"
+    chmod 600 "$HOME/.claude/.credentials.json"
+fi
+
 # Start Xvfb
 Xvfb "${DISPLAY}" -screen 0 "${RESOLUTION}x24" &
 
