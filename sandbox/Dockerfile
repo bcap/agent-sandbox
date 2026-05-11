@@ -19,7 +19,8 @@ RUN apt-get install -y --no-install-recommends \
     curl \
     gnupg \
     ca-certificates \
-    sudo
+    sudo \
+    tini
 
 # Ubuntu 24.04's chromium-browser apt package is a snap stub — won't work in Docker.
 # Use Google Chrome stable from Google's repo instead (same engine, proper .deb).
@@ -78,4 +79,4 @@ ENV NOVNC_PORT=6080
 EXPOSE 5900
 EXPOSE 6080
 
-ENTRYPOINT ["/entrypoint.sh"]
+ENTRYPOINT ["/usr/bin/tini", "--", "/entrypoint.sh"]
