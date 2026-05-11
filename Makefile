@@ -1,10 +1,13 @@
 .PHONY: build up down
 
 build:
-	docker compose build
+	./run-with-env.sh docker compose build
 
 up:
-	docker compose up -d
+	./run-with-env.sh docker compose up -d
 
 down:
-	docker compose down
+	./run-with-env.sh docker compose down
+
+vnc:
+	vncviewer localhost:5900
