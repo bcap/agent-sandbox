@@ -1,9 +1,8 @@
 # AI Agent Container
 
-To open a terminal:
-- Right click Desktop → Terminal
+Right click to open apps menu
 
-Installed tools:
+Main apps:
 - terminal:  kitty
 - browser:   google chrome
 - ai agents: claude

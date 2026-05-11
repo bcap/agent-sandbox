@@ -11,5 +11,10 @@
         <command>google-chrome</command>
       </action>
     </item>
+    <item label="Claude Code">
+      <action name="Execute">
+        <command>sh -c 'LIBGL_ALWAYS_SOFTWARE=1 kitty --directory=/workspace --start-as=maximized --title=Claude\ Code claude'</command>
+      </action>
+    </item>
   </menu>
 </openbox_menu>
