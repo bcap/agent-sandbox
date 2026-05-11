@@ -28,12 +28,6 @@ RUN echo "deb [signed-by=/usr/share/keyrings/google-chrome.gpg arch=amd64] http:
 RUN apt-get update
 RUN apt-get install -y --no-install-recommends google-chrome-stable
 
-# Configure UTF-8
-RUN locale-gen en_US.UTF-8
-
-# Set the noVNC html in the default index page
-RUN ln -s /usr/share/novnc/vnc.html /usr/share/novnc/index.html
-
 # Install node
 RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
 RUN apt-get install -y --no-install-recommends nodejs
@@ -43,6 +37,12 @@ RUN npm install -g @anthropic-ai/claude-code
 
 # Clean up apt cache
 RUN rm -rf /var/lib/apt/lists/*
+
+# Configure UTF-8
+RUN locale-gen en_US.UTF-8
+
+# Set the noVNC html in the default index page
+RUN ln -s /usr/share/novnc/vnc.html /usr/share/novnc/index.html
 
 # Create render group and non-root agent user with passwordless sudo
 RUN groupadd -r render
@@ -56,6 +56,10 @@ RUN chown agent:agent /workspace /output
 # Configure default terminal
 COPY kitty.conf /etc/kitty/kitty.conf
 
+# Openbox desktop right-click menu
+COPY menu.xml /etc/xdg/openbox/menu.xml
+
+# Prepare entrypoint
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 

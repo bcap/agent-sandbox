@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_menu xmlns="http://openbox.org/3.4/menu">
+  <menu id="root-menu" label="Menu">
+    <item label="Terminal">
+      <action name="Execute">
+        <command>kitty</command>
+      </action>
+    </item>
+    <item label="Google Chrome">
+      <action name="Execute">
+        <command>google-chrome --no-sandbox</command>
+      </action>
+    </item>
+  </menu>
+</openbox_menu>

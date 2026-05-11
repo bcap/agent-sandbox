@@ -7,6 +7,9 @@
 - [x] **1c. Chromium** — install Chromium; validate browser opens in VNC session
 - [x] **1d. Node + Claude Code** — install Node + `@anthropic-ai/claude-code` + xterm autolaunch; validate `claude` runs in terminal over VNC
 - [x] **1e. GPU access** — validate NVIDIA via `docker-compose.nvidia.yml` (`nvidia-smi` inside container); validate AMD ROCm via `docker-compose.rocm.yml` (`/dev/kfd` accessible, `rocm-smi` or equivalent)
+- [x] **1f. Openbox desktop menu** — static right-click menu exposing Terminal and Google Chrome; no `menu` package dependency
+- [ ] **1g. Claude Code pre-configuration** — inject auth and any required settings before container starts; credentials via env vars (not baked into image)
+- [ ] **1h. Chrome pre-configuration** — Claude Code extension pre-installed; first-run dialogs suppressed (default browser prompt, welcome page)
 
 ## 2. Proxy sidecar
 
