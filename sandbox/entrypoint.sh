@@ -23,7 +23,8 @@ x11vnc -display "${DISPLAY}" -rfbport "${VNC_PORT}" -forever -shared -nopw &
 # Start noVNC (websockify)
 websockify --web /usr/share/novnc/ "${NOVNC_PORT}" "localhost:${VNC_PORT}" &
 
-# Launch terminal
-xterm &
+# Load dark theme and launch terminal with claude; fall back to bash if claude exits
+xrdb -merge /etc/xterm.Xresources
+xterm -u8 -e bash -c "claude || exec bash" &
 
 exec sleep infinity
