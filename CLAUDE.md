@@ -6,6 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Dockerized AI agent sandbox: run agents (initially Claude Code) in a fully isolated, graphical container with controlled external IO via a proxy sidecar. Agents get full permissions inside the box; everything outside is gated. GPU access (NVIDIA or AMD ROCm) is a first-class goal so agents can run ML workloads.
 
+## Pending Tasks
+
+Pending tasks are tracked and controlled in [[TODO.md]]
+
 ## Architecture
 
 Two containers managed via docker-compose:
