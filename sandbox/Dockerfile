@@ -1,3 +1,13 @@
+# Builder stage: render desktop background PNG from motd text
+FROM ubuntu:24.04 AS bg-builder
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update
+RUN apt-get install -y --no-install-recommends imagemagick fonts-dejavu-core
+RUN sed -i 's/rights="none" pattern="@\*"/rights="read|write" pattern="@*"/' /etc/ImageMagick-6/policy.xml
+WORKDIR /out
+COPY motd.txt motd.txt
+RUN convert -size 1920x1080 xc:'#1e1e2e' -fill '#cdd6f4' -font DejaVu-Sans-Mono -pointsize 28 -gravity northwest -annotate +60+60 "@motd.txt" bg.png
+
 FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive
@@ -12,6 +22,7 @@ RUN apt-get install -y --no-install-recommends \
     libgl1-mesa-dri \
     x11-utils \
     x11-xserver-utils \
+    feh \
     websockify \
     novnc \
     locales \
@@ -61,6 +72,9 @@ COPY kitty.conf /etc/kitty/kitty.conf
 
 # Openbox desktop right-click menu
 COPY menu.xml /etc/xdg/openbox/menu.xml
+
+# Desktop background (rendered in builder stage)
+COPY --from=bg-builder /out/bg.png /etc/sandbox-bg.png
 
 # Prepare entrypoint
 COPY entrypoint.sh /entrypoint.sh

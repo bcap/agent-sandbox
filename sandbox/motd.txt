@@ -1,0 +1,12 @@
+# AI Agent Container
+
+To open a terminal:
+- Right click Desktop → Terminal
+
+Installed tools:
+- terminal:  kitty
+- browser:   google chrome
+- ai agents: claude
+
+Workspace dir: /workspace
+Output dir:    /output

@@ -38,10 +38,10 @@ done
 # Start window manager
 openbox &
 
+# Set desktop background
+feh --bg-center /etc/sandbox-bg.png &
+
 # Start noVNC (websockify)
 websockify --web /usr/share/novnc/ "${NOVNC_PORT}" "localhost:${VNC_PORT}" &
-
-# Launch terminal with claude; fall back to bash if claude exits
-LIBGL_ALWAYS_SOFTWARE=1 kitty --config /etc/kitty/kitty.conf bash -c "claude || exec bash" &
 
 exec sleep infinity
