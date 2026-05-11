@@ -6,7 +6,7 @@ RUN apt-get install -y --no-install-recommends imagemagick fonts-dejavu-core
 RUN sed -i 's/rights="none" pattern="@\*"/rights="read|write" pattern="@*"/' /etc/ImageMagick-6/policy.xml
 WORKDIR /out
 COPY motd.txt motd.txt
-RUN convert -size 1920x1080 xc:'#1e1e2e' -fill '#cdd6f4' -font DejaVu-Sans-Mono -pointsize 28 -gravity northwest -annotate +60+60 "@motd.txt" bg.png
+RUN convert -size 2560x1440 xc:'#1e1e2e' -fill '#cdd6f4' -font DejaVu-Sans-Mono -pointsize 28 -gravity northwest -annotate +60+60 "@motd.txt" bg.png
 
 FROM ubuntu:24.04
 
@@ -89,7 +89,7 @@ USER agent
 ENV LANG=en_US.UTF-8
 ENV LC_ALL=en_US.UTF-8
 ENV DISPLAY=:1
-ENV RESOLUTION=1920x1080
+ENV RESOLUTION=2560x1440
 ENV VNC_PORT=5900
 ENV NOVNC_PORT=6080
 

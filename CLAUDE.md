@@ -52,7 +52,7 @@ Xtigervnc → Openbox → feh (background) → noVNC (websockify) → kitty
 | Var | Default | Purpose |
 |-----|---------|---------|
 | `DISPLAY` | `:1` | X display used by all processes |
-| `RESOLUTION` | `1920x1080` | Xvfb screen resolution (WxH, no color depth — append `x24` internally) |
+| `RESOLUTION` | `2560x1440` | Xvfb screen resolution (WxH, no color depth — append `x24` internally) |
 | `VNC_PORT` | `5900` | x11vnc listen port |
 | `NOVNC_PORT` | `6080` | noVNC websockify port |
 
@@ -71,7 +71,7 @@ Single agent per container. docker-compose for now; evolve to an API (launcher s
 - **HTTPS inspection**: mitmproxy MITM with CA injection. Fall back to accept/deny-only if cert pinning becomes a blocker for specific clients.
 - **Interactive approval**: mitmweb UI for real-time request inspection; graduate to scripted rules as policy matures.
 - **VNC access**: x11vnc (server) + noVNC (browser frontend at `:6080`). Standard VNC port also exposed for native clients.
-- **Resolution**: configurable per launch, defaulted to `1920x1080`.
+- **Resolution**: configurable per launch, defaulted to `2560x1440`.
 - **Secrets**: injected via env vars at runtime. No secrets baked into image.
 - **GPU**: compose override per host type (NVIDIA/ROCm). Base image stays `ubuntu:24.04` — no CUDA baked in; driver libs are injected at runtime by the host toolkit or via device passthrough.
 

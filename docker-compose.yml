@@ -12,7 +12,7 @@ services:
       - "6080:6080"
     environment:
       DISPLAY: ":1"
-      RESOLUTION: "1920x1080"
+      RESOLUTION: "2560x1440"
       VNC_PORT: "5900"
       NOVNC_PORT: "6080"
       # OAuth credentials (subscription-based, takes precedence over API key)
