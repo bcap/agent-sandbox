@@ -39,7 +39,7 @@ done
 openbox &
 
 # Set desktop background
-feh --bg-center /etc/sandbox-bg.png &
+(feh --bg-center /etc/sandbox-bg.png && rm ~/.fehbg) &
 
 # Start noVNC (websockify)
 websockify --web /usr/share/novnc/ "${NOVNC_PORT}" "localhost:${VNC_PORT}" &
