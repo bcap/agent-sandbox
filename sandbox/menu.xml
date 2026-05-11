@@ -8,7 +8,7 @@
     </item>
     <item label="Google Chrome">
       <action name="Execute">
-        <command>google-chrome --no-sandbox</command>
+        <command>google-chrome</command>
       </action>
     </item>
   </menu>

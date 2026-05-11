@@ -1,6 +1,12 @@
 services:
   sandbox:
     build: ./sandbox
+    # Custom seccomp profile (forked from Moby default): relaxes clone/clone3/setns/unshare
+    # so Chrome's user-namespace sandbox can run without --no-sandbox. Applies to ALL
+    # processes in the container, not just Chrome. See sandbox/seccomp.json header rule
+    # comment and CLAUDE.md for rationale.
+    security_opt:
+      - seccomp=./sandbox/seccomp.json
     ports:
       - "5900:5900"
       - "6080:6080"
