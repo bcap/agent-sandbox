@@ -73,6 +73,10 @@ COPY kitty.conf /etc/kitty/kitty.conf
 # Openbox desktop right-click menu
 COPY menu.xml /etc/xdg/openbox/menu.xml
 
+# Chrome managed policy (disables sign-in, default-browser prompt, sync, etc.)
+RUN mkdir -p /etc/opt/chrome/policies/managed
+COPY chrome-policy.json /etc/opt/chrome/policies/managed/policy.json
+
 # Desktop background (rendered in builder stage)
 COPY --from=bg-builder /out/bg.png /etc/sandbox-bg.png
 
