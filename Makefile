@@ -9,5 +9,8 @@ up:
 down:
 	./run-with-env.sh docker compose down
 
+shell:
+	./run-with-env.sh docker compose exec -it sandbox /bin/bash
+
 vnc:
 	vncviewer localhost:5900
