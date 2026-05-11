@@ -1,5 +1,6 @@
 {
   "hasCompletedOnboarding": true,
+  "hasCompletedClaudeInChromeOnboarding": true,
   "projects": {
     "/workspace": {
       "hasTrustDialogAccepted": true
