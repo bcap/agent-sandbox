@@ -127,3 +127,7 @@ open http://localhost:6080   # noVNC in browser
 - **x11vnc (Ubuntu 24.04)**: port flag is `-rfbport`, not `-port`. Using `-port` prints a help message and exits silently (process goes defunct).
 - **Xvfb readiness check**: uses `xdpyinfo` from the `x11-utils` package — not pulled in transitively, must be installed explicitly.
 - **kitty + Xvfb**: kitty requires OpenGL; `libgl1-mesa-dri` provides llvmpipe software fallback. Launched with `LIBGL_ALWAYS_SOFTWARE=1` so it works without GPU. Config at `/etc/kitty/kitty.conf`.
+- **NVIDIA GPU access**: `nvidia-smi` is injected into the container by `nvidia-container-toolkit` (CDI); no NVIDIA packages needed in the Dockerfile. Validated on enceladus (RTX 4070 Ti SUPER, driver 595.58, CUDA 13.2).
+- **AMD ROCm access**: device passthrough (`/dev/kfd`, `/dev/dri`) is sufficient; no host toolkit needed. The render group GID varies per host (992 on hyperion); `entrypoint.sh` aligns the container's render GID to the device GID at startup via `groupmod`. Validated on hyperion (Radeon 8060S integrated).
+- **Non-root agent user**: all services run as `agent` (uid 1001). `entrypoint.sh` runs as root to do GID alignment, then `exec gosu agent /entrypoint-agent.sh`. `gosu` is required (not `su`/`sudo`) for clean signal handling — it execs the target process rather than forking.
+- **Running a single command in sandbox**: the entrypoint runs the full GUI stack; use `--entrypoint bash sandbox -c '...'` to bypass it. Note: this skips GID alignment — use the real entrypoint + `docker exec` for GPU tests.

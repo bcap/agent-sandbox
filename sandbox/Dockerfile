@@ -2,6 +2,7 @@ FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive
 
+# Install packages
 RUN apt-get update
 RUN apt-get upgrade -y
 RUN apt-get install -y --no-install-recommends \
@@ -17,13 +18,8 @@ RUN apt-get install -y --no-install-recommends \
     locales \
     curl \
     gnupg \
-    ca-certificates
-
-# Configure UTF-8
-RUN locale-gen en_US.UTF-8
-
-# novnc html in the default index page
-RUN ln -s /usr/share/novnc/vnc.html /usr/share/novnc/index.html
+    ca-certificates \
+    sudo
 
 # Ubuntu 24.04's chromium-browser apt package is a snap stub — won't work in Docker.
 # Use Google Chrome stable from Google's repo instead (same engine, proper .deb).
@@ -31,6 +27,12 @@ RUN curl -fsSL https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor
 RUN echo "deb [signed-by=/usr/share/keyrings/google-chrome.gpg arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list
 RUN apt-get update
 RUN apt-get install -y --no-install-recommends google-chrome-stable
+
+# Configure UTF-8
+RUN locale-gen en_US.UTF-8
+
+# Set the noVNC html in the default index page
+RUN ln -s /usr/share/novnc/vnc.html /usr/share/novnc/index.html
 
 # Install node
 RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
@@ -42,10 +44,22 @@ RUN npm install -g @anthropic-ai/claude-code
 # Clean up apt cache
 RUN rm -rf /var/lib/apt/lists/*
 
-# Prepare and set endpoint to be executed
+# Create render group and non-root agent user with passwordless sudo
+RUN groupadd -r render
+RUN useradd -m -s /bin/bash -G video,render,sudo agent
+RUN echo 'agent ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/agent
+
+# Workspace and output dirs owned by agent
+RUN mkdir -p /workspace /output
+RUN chown agent:agent /workspace /output
+
+# Configure default terminal
 COPY kitty.conf /etc/kitty/kitty.conf
+
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
+
+USER agent
 
 ENV LANG=en_US.UTF-8
 ENV LC_ALL=en_US.UTF-8

@@ -6,7 +6,7 @@
 - [x] **1b. noVNC** — add websockify + noVNC; validate browser at `:6080` shows desktop
 - [x] **1c. Chromium** — install Chromium; validate browser opens in VNC session
 - [x] **1d. Node + Claude Code** — install Node + `@anthropic-ai/claude-code` + xterm autolaunch; validate `claude` runs in terminal over VNC
-- [ ] **1e. GPU access** — validate NVIDIA via `docker-compose.nvidia.yml` (`nvidia-smi` inside container); validate AMD ROCm via `docker-compose.rocm.yml` (`/dev/kfd` accessible, `rocm-smi` or equivalent)
+- [x] **1e. GPU access** — validate NVIDIA via `docker-compose.nvidia.yml` (`nvidia-smi` inside container); validate AMD ROCm via `docker-compose.rocm.yml` (`/dev/kfd` accessible, `rocm-smi` or equivalent)
 
 ## 2. Proxy sidecar
 

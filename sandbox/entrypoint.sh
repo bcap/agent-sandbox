@@ -5,9 +5,17 @@ RESOLUTION="${RESOLUTION:-1920x1080}"
 VNC_PORT="${VNC_PORT:-5900}"
 NOVNC_PORT="${NOVNC_PORT:-6080}"
 
+# Align render group GID with host ROCm device so agent can access /dev/kfd
+if [ -e /dev/kfd ]; then
+    HOST_GID=$(stat -c %g /dev/kfd)
+    CUR_GID=$(getent group render | cut -d: -f3)
+    if [ "$HOST_GID" != "$CUR_GID" ]; then
+        sudo groupmod -g "$HOST_GID" render
+    fi
+fi
+
 # Start Xvfb
 Xvfb "${DISPLAY}" -screen 0 "${RESOLUTION}x24" &
-XVFB_PID=$!
 
 # Wait for Xvfb
 until xdpyinfo -display "${DISPLAY}" >/dev/null 2>&1; do
