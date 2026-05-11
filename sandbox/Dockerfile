@@ -80,7 +80,7 @@ RUN mkdir -p /etc/opt/chrome/policies/managed
 COPY chrome-policy.json /etc/opt/chrome/policies/managed/policy.json
 
 # Desktop background (rendered in builder stage)
-COPY --from=bg-builder /out/bg.png /etc/sandbox-bg.png
+COPY --from=bg-builder /out/bg.png /etc/bg.png
 
 # Prepare entrypoint
 COPY entrypoint.sh /entrypoint.sh

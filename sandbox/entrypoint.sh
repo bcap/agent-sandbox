@@ -16,8 +16,8 @@ fi
 
 # Bootstrap Claude Code config from defaults if not already present
 mkdir -p "$HOME/.claude"
-[ ! -f "$HOME/.claude/CLAUDE.md" ]     && cp /etc/claude-defaults/CLAUDE.md     "$HOME/.claude/CLAUDE.md"
-[ ! -f "$HOME/.claude/settings.json" ] && cp /etc/claude-defaults/settings.json  "$HOME/.claude/settings.json"
+[ ! -f "$HOME/.claude/CLAUDE.md" ]     && cp /etc/claude-defaults/CLAUDE.md       "$HOME/.claude/CLAUDE.md"
+[ ! -f "$HOME/.claude/settings.json" ] && cp /etc/claude-defaults/settings.json   "$HOME/.claude/settings.json"
 [ ! -f "$HOME/.claude.json" ]          && cp /etc/claude-defaults/dot-claude.json "$HOME/.claude.json"
 
 # Auth: OAuth credentials take precedence over API key
@@ -39,9 +39,9 @@ done
 openbox &
 
 # Set desktop background
-(feh --bg-center /etc/sandbox-bg.png && rm ~/.fehbg) &
+(feh --bg-center /etc/bg.png && rm ~/.fehbg && wait) &
 
 # Start noVNC (websockify)
 websockify --web /usr/share/novnc/ "${NOVNC_PORT}" "localhost:${VNC_PORT}" &
 
-exec sleep infinity
+wait
