@@ -6,15 +6,14 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update
 RUN apt-get upgrade -y
 RUN apt-get install -y --no-install-recommends \
-    xvfb \
+    tigervnc-standalone-server \
     openbox \
-    x11vnc \
     kitty \
     libgl1-mesa-dri \
     x11-utils \
     x11-xserver-utils \
-    novnc \
     websockify \
+    novnc \
     locales \
     curl \
     gnupg \

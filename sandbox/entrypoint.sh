@@ -27,19 +27,16 @@ if [ -n "$CLAUDE_CREDENTIALS" ]; then
     chmod 600 "$HOME/.claude/.credentials.json"
 fi
 
-# Start Xvfb
-Xvfb "${DISPLAY}" -screen 0 "${RESOLUTION}x24" &
+# Start TigerVNC server (X display + VNC in one process)
+Xtigervnc "${DISPLAY}" -rfbport "${VNC_PORT}" -SecurityTypes None -AlwaysShared -geometry "${RESOLUTION}" -depth 24 &
 
-# Wait for Xvfb
+# Wait for display to be ready
 until xdpyinfo -display "${DISPLAY}" >/dev/null 2>&1; do
     sleep 0.1
 done
 
 # Start window manager
 openbox &
-
-# Start VNC server
-x11vnc -display "${DISPLAY}" -rfbport "${VNC_PORT}" -forever -shared -nopw &
 
 # Start noVNC (websockify)
 websockify --web /usr/share/novnc/ "${NOVNC_PORT}" "localhost:${VNC_PORT}" &
