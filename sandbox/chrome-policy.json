@@ -3,5 +3,12 @@
   "BrowserSignin": 0,
   "SyncDisabled": true,
   "PromotionalTabsEnabled": false,
-  "MetricsReportingEnabled": false
+  "MetricsReportingEnabled": false,
+  "ExtensionInstallSources": ["file:///*"],
+  "ExtensionSettings": {
+    "fcoeoabgfenejglbffodgkkbkcdhcgfn": {
+      "installation_mode": "force_installed",
+      "update_url": "file:///opt/chrome-extensions/update.xml"
+    }
+  }
 }

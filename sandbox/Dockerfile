@@ -30,7 +30,9 @@ RUN apt-get install -y --no-install-recommends \
     gnupg \
     ca-certificates \
     sudo \
-    tini
+    tini \
+    unzip \
+    jq
 
 # Ubuntu 24.04's chromium-browser apt package is a snap stub — won't work in Docker.
 # Use Google Chrome stable from Google's repo instead (same engine, proper .deb).
@@ -78,6 +80,13 @@ COPY menu.xml /etc/xdg/openbox/menu.xml
 # Chrome managed policy (disables sign-in, default-browser prompt, sync, etc.)
 RUN mkdir -p /etc/opt/chrome/policies/managed
 COPY chrome-policy.json /etc/opt/chrome/policies/managed/policy.json
+
+# Pre-install Claude for Chrome extension via local Omaha update manifest.
+# Avoids first-launch race: extension is on-disk before any `claude --chrome` invocation.
+RUN mkdir -p /opt/chrome-extensions
+RUN curl -fsSL -o /opt/chrome-extensions/claude.crx "https://clients2.google.com/service/update2/crx?response=redirect&prodversion=120.0&acceptformat=crx2,crx3&x=id%3Dfcoeoabgfenejglbffodgkkbkcdhcgfn%26uc"
+RUN unzip -p /opt/chrome-extensions/claude.crx manifest.json | jq -r .version > /opt/chrome-extensions/.version
+RUN printf '<?xml version="1.0" encoding="UTF-8"?>\n<gupdate xmlns="http://www.google.com/update2/response" protocol="2.0">\n  <app appid="fcoeoabgfenejglbffodgkkbkcdhcgfn">\n    <updatecheck codebase="file:///opt/chrome-extensions/claude.crx" version="%s" />\n  </app>\n</gupdate>\n' "$(cat /opt/chrome-extensions/.version)" > /opt/chrome-extensions/update.xml
 
 # Desktop background (rendered in builder stage)
 COPY --from=bg-builder /out/bg.png /etc/bg.png
