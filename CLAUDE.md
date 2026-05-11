@@ -124,3 +124,5 @@ open http://localhost:6080   # noVNC in browser
 - mitmproxy addon script (`proxy/config/mitmproxy-rules.py`) controls allow/deny logic — this is the primary policy surface.
 - New agent support: add to `sandbox/Dockerfile`, keep entrypoint generic (don't hardcode `claude` invocation in image layers).
 - Compose test profile should only swap network config — sandbox container definition stays identical.
+- **x11vnc (Ubuntu 24.04)**: port flag is `-rfbport`, not `-port`. Using `-port` prints a help message and exits silently (process goes defunct).
+- **Xvfb readiness check**: uses `xdpyinfo` from the `x11-utils` package — not pulled in transitively, must be installed explicitly.

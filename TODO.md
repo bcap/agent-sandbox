@@ -2,7 +2,7 @@
 
 ## 1. Sandbox container (no proxy)
 
-- [ ] **1a. Base GUI** — Ubuntu 24.04 + Xvfb + Openbox + x11vnc + xterm + entrypoint; validate VNC client connects and sees desktop
+- [x] **1a. Base GUI** — Ubuntu 24.04 + Xvfb + Openbox + x11vnc + xterm + entrypoint; validate VNC client connects and sees desktop
 - [ ] **1b. noVNC** — add websockify + noVNC; validate browser at `:6080` shows desktop
 - [ ] **1c. Chromium** — install Chromium; validate browser opens in VNC session
 - [ ] **1d. Node + Claude Code** — install Node + `@anthropic-ai/claude-code` + xterm autolaunch; validate `claude` runs in terminal over VNC
