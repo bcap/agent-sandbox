@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Goal
 
-Dockerized AI agent sandbox: run agents (initially Claude Code) in a fully isolated, graphical container with controlled external IO via a proxy sidecar. Agents get full permissions inside the box; everything outside is gated.
+Dockerized AI agent sandbox: run agents (initially Claude Code) in a fully isolated, graphical container with controlled external IO via a proxy sidecar. Agents get full permissions inside the box; everything outside is gated. GPU access (NVIDIA or AMD ROCm) is a first-class goal so agents can run ML workloads.
 
 ## Architecture
 
@@ -56,6 +56,11 @@ Xvfb → Openbox → x11vnc → noVNC (websockify) → xterm
 | `VNC_PORT` | `5900` | x11vnc listen port |
 | `NOVNC_PORT` | `6080` | noVNC websockify port |
 
+### GPU access
+Optional compose overrides — select based on host:
+- **NVIDIA** (`docker-compose.nvidia.yml`): `deploy.resources.reservations.devices` with `driver: nvidia`. Requires `nvidia-container-toolkit` on host.
+- **AMD ROCm** (`docker-compose.rocm.yml`): device passthrough for `/dev/kfd` + `/dev/dri`, adds container user to `video`/`render` groups. No special runtime needed.
+
 ### Orchestration
 Single agent per container. docker-compose for now; evolve to an API (launcher service) that spins containers on demand.
 
@@ -68,6 +73,7 @@ Single agent per container. docker-compose for now; evolve to an API (launcher s
 - **VNC access**: x11vnc (server) + noVNC (browser frontend at `:6080`). Standard VNC port also exposed for native clients.
 - **Resolution**: configurable per launch, defaulted to `1920x1080`.
 - **Secrets**: injected via env vars at runtime. No secrets baked into image.
+- **GPU**: compose override per host type (NVIDIA/ROCm). Base image stays `ubuntu:24.04` — no CUDA baked in; driver libs are injected at runtime by the host toolkit or via device passthrough.
 
 ## Planned Directory Structure
 
@@ -75,6 +81,8 @@ Single agent per container. docker-compose for now; evolve to an API (launcher s
 .
 ├── docker-compose.yml          # default (with proxy)
 ├── docker-compose.test.yml     # override for direct network (no proxy)
+├── docker-compose.nvidia.yml   # override for NVIDIA GPU (requires nvidia-container-toolkit)
+├── docker-compose.rocm.yml     # override for AMD ROCm (device passthrough)
 ├── sandbox/
 │   ├── Dockerfile
 │   ├── entrypoint.sh           # Xvfb → Openbox → VNC → noVNC → xterm
@@ -99,6 +107,12 @@ Single agent per container. docker-compose for now; evolve to an API (launcher s
 
 # Start without proxy (testing)
 docker compose -f docker-compose.yml -f docker-compose.test.yml up
+
+# With NVIDIA GPU (enceladus)
+docker compose -f docker-compose.yml -f docker-compose.nvidia.yml up
+
+# With AMD ROCm (hyperion)
+docker compose -f docker-compose.yml -f docker-compose.rocm.yml up
 
 # Access desktop
 open http://localhost:6080   # noVNC in browser
