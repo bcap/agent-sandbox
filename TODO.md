@@ -9,16 +9,14 @@
 - [x] **1e. GPU access** — validate NVIDIA via `docker-compose.nvidia.yml` (`nvidia-smi` inside container); validate AMD ROCm via `docker-compose.rocm.yml` (`/dev/kfd` accessible, `rocm-smi` or equivalent)
 - [x] **1f. Openbox desktop menu** — static right-click menu exposing Terminal and Google Chrome; no `menu` package dependency
 - [x] **1g. Claude Code pre-configuration** — inject auth and any required settings before container starts; credentials via env vars (not baked into image)
-- [ ] **1h. Chrome pre-configuration** — Claude Code extension pre-installed; first-run dialogs suppressed (default browser prompt, welcome page)
+- [x] **1h. Chrome pre-configuration** — Claude Code extension pre-installed; first-run dialogs suppressed (default browser prompt, welcome page)
 
 ## 2. Prompt-driven invocation
 
 Run a single Claude Code prompt against `/workspace` and exit, instead of (or alongside) the interactive GUI session.
 
 - [ ] **2a. Headless mode** — entrypoint accepts `prompt "<text>"` or `prompt @/path/file` subcommand; skips GUI stack; runs `claude -p` in `/workspace`; stdout/exit code propagate to `docker run`
-    - Host wrapper `run-prompt.sh`: resolves `@file` on host side, invokes `docker compose run --rm --no-deps sandbox prompt "<content>"`, preserves bind mounts and credentials via `run-with-env.sh`
-    - Decide: which `claude -p` flags to expose (`--output-format`, `--allowedTools`, `--max-turns`) vs hardcode
-- [ ] **2b. Headful mode** — same prompt input, but VNC-attachable: prompt runs inside a tmux session that kitty attaches to, so the user can `open http://localhost:6080` mid-run to watch/intervene; container exits when claude exits regardless of VNC attachment
+- [ ] **2b. Merged result + history output** — after `claude -p` finishes, merge the invocation result with the session's history logs (transcript/JSONL from `~/.claude`) into a single combined JSON document; emit on stdout (or to `/output`) so callers get prompt result + full message history in one payload
 
 ## 3. Proxy sidecar
 
